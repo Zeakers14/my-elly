@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Special for My Elly ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #fce4ec, #f8bbd0, #f48fb1);
+            color: #4a4a4a;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 15px;
+        }
+
+        /* Gambar Utama yang sudah diperbarui */
+        .main-img {
+            width: 80%;
+            max-width: 280px;
+            aspect-ratio: 1/1; /* Membuat bingkai kotak sempurna */
+            object-fit: cover; /* Memastikan foto tetap proporsional */
+            border-radius: 20px;
+            border: 5px solid #fff;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        h1 { 
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2em; 
+            color: #d81b60;
+            margin: 10px 0;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 25px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 10px 25px rgba(216, 27, 96, 0.2);
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            gap: 10px;
+        }
+
+        button {
+            padding: 15px;
+            font-size: 1em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        #yesBtn {
+            background: #d81b60;
+            color: white;
+            box-shadow: 0 5px 15px rgba(216, 27, 96, 0.3);
+        }
+
+        #noBtn {
+            background: #fff;
+            color: #d81b60;
+            border: 1px solid #f48fb1;
+        }
+
+        .activity-selection {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .activity-option img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 3px solid #fff;
+        }
+
+        .activity-option input[type="radio"]:checked + label img {
+            border-color: #d81b60;
+        }
+
+        input[type="date"], input[type="time"] {
+            width: 100%;
+            padding: 12px;
+            margin: 5px 0;
+            border-radius: 12px;
+            border: 1px solid #f8bbd0;
+            font-size: 16px;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            pointer-events: none;
+            animation: fadeOut 1s ease-out forwards;
+        }
+
+        @keyframes fadeOut {
+            to { opacity: 0; transform: translateY(-50px); }
+        }
+
+        .page { display: none; width: 100%; }
+        .active { display: flex; animation: fadeIn 0.5s ease; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div id="hearts"></div>
+
+    <div id="page1" class="page active container">
+        <img src="https://i.postimg.cc/HLZtv81d/my_blue_elly.jpg" class="main-img">
+        <h1>Aurel Prastia Aulia...</h1>
+        <p style="font-size: 1.1em; margin-bottom: 20px;">"Maukah kamu jadi crush asli ku?" ❤️</p>
+        <div class="btn-group">
+            <button id="yesBtn" onclick="showPage('page2')">Tentu, Aku Mau! ❤️</button>
+            <button id="noBtn">Enggak dulu</button>
+        </div>
+    </div>
+
+    <div id="page2" class="page container">
+        <div class="card">
+            <h2 style="font-family: 'Dancing Script'; color: #d81b60;">Our Date Plans</h2>
+            <p>Pilih waktu santaimu:</p>
+            <input type="date" id="date">
+            <input type="time" id="time">
+            
+            <div class="activity-selection">
+                <div class="activity-option">
+                    <input type="radio" id="mall" name="activity" value="Jalan-jalan di Mall" checked>
+                    <label for="mall">
+                        <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?q=80&w=200">
+                        <p style="font-size: 0.8em; font-weight: bold;">Ke Mall</p>
+                    </label>
+                </div>
+                <div class="activity-option">
+                    <input type="radio" id="eat" name="activity" value="Makan Malam Romantis">
+                    <label for="eat">
+                        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=200">
+                        <p style="font-size: 0.8em; font-weight: bold;">Dinner</p>
+                    </label>
+                </div>
+                <div class="activity-option">
+                    <input type="radio" id="movie" name="activity" value="Nonton Bioskop">
+                    <label for="movie">
+                        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=200">
+                        <p style="font-size: 0.8em; font-weight: bold;">Nonton</p>
+                    </label>
+                </div>
+                <div class="activity-option">
+                    <input type="radio" id="coffee" name="activity" value="Ngopi Santai">
+                    <label for="coffee">
+                        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=200">
+                        <p style="font-size: 0.8em; font-weight: bold;">Ngopi</p>
+                    </label>
+                </div>
+            </div>
+            <button id="confirmBtn" style="background: #d81b60; color: white;">Konfirmasi ❤️</button>
+        </div>
+    </div>
+
+    <div id="page3" class="page container">
+        <div class="card">
+            <h2 style="font-family: 'Dancing Script'; color: #d81b60;">Yaaay! ❤️</h2>
+            <p>Sampai jumpa nanti, Elly!</p>
+            <div style="border: 2px dashed #f48fb1; padding: 15px; border-radius: 15px; margin: 15px 0; background: white;">
+                <p id="resDate" style="margin: 5px 0; font-weight: bold;"></p>
+                <p id="resActivity" style="font-family: 'Dancing Script'; font-size: 1.5em; color: #d81b60;"></p>
+            </div>
+            <p style="font-size: 0.8em; color: #666;">Screenshot ini & kirim ke aku ya!</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('touchstart', function(e) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = '❤️';
+            heart.style.left = e.touches[0].pageX + 'px';
+            heart.style.top = e.touches[0].pageY + 'px';
+            document.getElementById('hearts').appendChild(heart);
+            setTimeout(() => heart.remove(), 1000);
+        });
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        const noBtn = document.getElementById('noBtn');
+        noBtn.addEventListener('touchstart', function(e) {
+            if(window.innerWidth < 600) {
+                const x = Math.random() * (window.innerWidth - 100);
+                const y = Math.random() * (window.innerHeight - 50);
+                noBtn.style.position = 'fixed';
+                noBtn.style.left = x + 'px';
+                noBtn.style.top = y + 'px';
+            }
+        });
+
+        document.getElementById('confirmBtn').addEventListener('click', () => {
+            const date = document.getElementById('date').value;
+            const activity = document.querySelector('input[name="activity"]:checked').value;
+            
+            document.getElementById('resDate').textContent = date ? `📅 ${date}` : "📅 Kapanpun kamu siap";
+            document.getElementById('resActivity').textContent = activity;
+            showPage('page3');
+        });
+    </script>
+</body>
+</html>
